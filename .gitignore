@@ -45,6 +45,7 @@ next-env.d.ts
 .chrome-temp/
 scratch/
 Assignment_1_Submission/
+Assignment_1_Submission*.zip
 public/ref_*.png
 public/hero_person_*.png
 public/test_crop.png
