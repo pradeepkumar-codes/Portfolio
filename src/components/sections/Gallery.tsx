@@ -147,7 +147,7 @@ export function Gallery() {
 
         {/* Oversized heading */}
         <h2
-          className="gallery-heading text-[clamp(4rem,15vw,14rem)] font-extrabold leading-[0.85] tracking-[-0.05em] text-white/5 uppercase mb-12 md:mb-20 select-none"
+          className="gallery-heading text-[clamp(3.5rem,13vw,12rem)] font-black leading-[0.85] tracking-[-0.04em] text-white/30 hover:text-white/45 transition-colors uppercase mb-10 md:mb-16 select-none"
           style={{ clipPath: "inset(0 100% 0 0)" }}
         >
           GALLERY

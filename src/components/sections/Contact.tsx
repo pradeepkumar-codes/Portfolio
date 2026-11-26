@@ -94,10 +94,10 @@ export function Contact() {
 
       gsap.fromTo(
         ".contact-info-card",
-        { opacity: 0, x: 40 },
+        { opacity: 0, y: 30 },
         {
           opacity: 1,
-          x: 0,
+          y: 0,
           duration: 0.8,
           stagger: 0.15,
           ease: "power3.out",
@@ -198,7 +198,7 @@ export function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="section-padding relative"
+      className="section-padding relative overflow-hidden"
     >
       {/* Subtle glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-accent/5 rounded-full blur-[150px] pointer-events-none" />
@@ -219,12 +219,12 @@ export function Contact() {
           from you.
         </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 w-full max-w-full min-w-0">
           {/* Form */}
           <form
             ref={formRef}
             onSubmit={handleSubmit}
-            className="contact-form space-y-5"
+            className="contact-form space-y-4 sm:space-y-5 w-full max-w-full min-w-0"
           >
             {/* Honeypot field for bot protection */}
             <input
@@ -240,11 +240,11 @@ export function Contact() {
             />
 
             {/* Row 1: Name & Email */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div className="contact-form-field" style={{ opacity: 0 }}>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-text-secondary mb-2"
+                  className="block text-sm font-medium text-text-secondary mb-1.5 sm:mb-2"
                 >
                   Name <span className="text-accent">*</span>
                 </label>
@@ -256,7 +256,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, name: e.target.value })
                   }
-                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  className="w-full px-4 py-3 sm:py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
                   placeholder="Your name"
                 />
                 {errors.name && (
@@ -267,7 +267,7 @@ export function Contact() {
               <div className="contact-form-field" style={{ opacity: 0 }}>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-text-secondary mb-2"
+                  className="block text-sm font-medium text-text-secondary mb-1.5 sm:mb-2"
                 >
                   Email <span className="text-accent">*</span>
                 </label>
@@ -279,7 +279,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, email: e.target.value })
                   }
-                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  className="w-full px-4 py-3 sm:py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
                   placeholder="your@email.com"
                 />
                 {errors.email && (
@@ -289,11 +289,11 @@ export function Contact() {
             </div>
 
             {/* Row 2: Phone & Subject */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div className="contact-form-field" style={{ opacity: 0 }}>
                 <label
                   htmlFor="phone"
-                  className="block text-sm font-medium text-text-secondary mb-2"
+                  className="block text-sm font-medium text-text-secondary mb-1.5 sm:mb-2"
                 >
                   Contact Number{" "}
                   <span className="text-xs text-text-secondary/60 lowercase font-normal">
@@ -308,7 +308,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, phone: e.target.value })
                   }
-                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  className="w-full px-4 py-3 sm:py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
                   placeholder="+91 98765 43210"
                 />
                 {errors.phone && (
@@ -319,7 +319,7 @@ export function Contact() {
               <div className="contact-form-field" style={{ opacity: 0 }}>
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-medium text-text-secondary mb-2"
+                  className="block text-sm font-medium text-text-secondary mb-1.5 sm:mb-2"
                 >
                   Subject <span className="text-accent">*</span>
                 </label>
@@ -331,7 +331,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, subject: e.target.value })
                   }
-                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  className="w-full px-4 py-3 sm:py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
                   placeholder="Project Inquiry / Opportunity"
                 />
                 {errors.subject && (
@@ -344,7 +344,7 @@ export function Contact() {
             <div className="contact-form-field" style={{ opacity: 0 }}>
               <label
                 htmlFor="message"
-                className="block text-sm font-medium text-text-secondary mb-2"
+                className="block text-sm font-medium text-text-secondary mb-1.5 sm:mb-2"
               >
                 Message <span className="text-accent">*</span>
               </label>
@@ -356,7 +356,7 @@ export function Contact() {
                 onChange={(e) =>
                   setFormState({ ...formState, message: e.target.value })
                 }
-                className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all resize-none disabled:opacity-60"
+                className="w-full px-4 py-3 sm:py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all resize-none disabled:opacity-60"
                 placeholder="Tell me about your project, timeline, or requirements..."
               />
               {errors.message && (
@@ -424,67 +424,67 @@ export function Contact() {
           </form>
 
           {/* Info Cards */}
-          <div className="contact-info space-y-6">
+          <div className="contact-info space-y-4 sm:space-y-6 w-full max-w-full min-w-0">
             <div
-              className="contact-info-card bg-bg-card border border-border rounded-2xl p-6 hover:border-accent/30 transition-all duration-300"
+              className="contact-info-card bg-bg-card border border-border rounded-2xl p-4 sm:p-6 hover:border-accent/30 transition-all duration-300 w-full max-w-full min-w-0 overflow-hidden"
               style={{ opacity: 0 }}
             >
-              <div className="flex items-center gap-4 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+              <div className="flex items-center gap-3.5 sm:gap-4 mb-2.5 sm:mb-3">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
                   <Mail size={18} className="text-accent" />
                 </div>
-                <span className="text-sm font-medium text-text-secondary uppercase tracking-wider">
+                <span className="text-xs sm:text-sm font-medium text-text-secondary uppercase tracking-wider">
                   Email
                 </span>
               </div>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="text-lg font-medium text-white hover:text-accent transition-colors"
+                className="text-base sm:text-lg font-medium text-white hover:text-accent transition-colors break-all block"
               >
                 {siteConfig.email}
               </a>
             </div>
 
             <div
-              className="contact-info-card bg-bg-card border border-border rounded-2xl p-6 hover:border-accent/30 transition-all duration-300"
+              className="contact-info-card bg-bg-card border border-border rounded-2xl p-4 sm:p-6 hover:border-accent/30 transition-all duration-300 w-full max-w-full min-w-0 overflow-hidden"
               style={{ opacity: 0 }}
             >
-              <div className="flex items-center gap-4 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+              <div className="flex items-center gap-3.5 sm:gap-4 mb-2.5 sm:mb-3">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
                   <MapPin size={18} className="text-accent" />
                 </div>
-                <span className="text-sm font-medium text-text-secondary uppercase tracking-wider">
+                <span className="text-xs sm:text-sm font-medium text-text-secondary uppercase tracking-wider">
                   Location
                 </span>
               </div>
-              <p className="text-lg font-medium text-white">
+              <p className="text-base sm:text-lg font-medium text-white break-words">
                 {siteConfig.location}
               </p>
             </div>
 
             <div
-              className="contact-info-card bg-bg-card border border-border rounded-2xl p-6 hover:border-accent/30 transition-all duration-300"
+              className="contact-info-card bg-bg-card border border-border rounded-2xl p-4 sm:p-6 hover:border-accent/30 transition-all duration-300 w-full max-w-full min-w-0 overflow-hidden"
               style={{ opacity: 0 }}
             >
-              <div className="flex items-center gap-4 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
-                  <span className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
+              <div className="flex items-center gap-3.5 sm:gap-4 mb-2.5 sm:mb-3">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-green-500/10 flex items-center justify-center shrink-0">
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500 animate-pulse" />
                 </div>
-                <span className="text-sm font-medium text-text-secondary uppercase tracking-wider">
+                <span className="text-xs sm:text-sm font-medium text-text-secondary uppercase tracking-wider">
                   Availability
                 </span>
               </div>
-              <p className="text-lg font-medium text-white">
+              <p className="text-base sm:text-lg font-medium text-white break-words">
                 {siteConfig.availability}
               </p>
-              <p className="text-sm text-text-secondary mt-1">
+              <p className="text-xs sm:text-sm text-text-secondary mt-1 break-words">
                 Open to freelance projects and collaborations
               </p>
             </div>
 
             {/* Social links */}
             <div
-              className="contact-info-card flex flex-wrap gap-3 pt-4"
+              className="contact-info-card flex flex-wrap gap-2.5 sm:gap-3 pt-2 sm:pt-4"
               style={{ opacity: 0 }}
             >
               {Object.entries(siteConfig.social).map(([name, url]) => (
@@ -493,7 +493,7 @@ export function Contact() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-bg-card border border-border rounded-xl text-sm text-text-secondary hover:text-white hover:border-accent/30 transition-all duration-300"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-bg-card border border-border rounded-xl text-xs sm:text-sm text-text-secondary hover:text-white hover:border-accent/30 transition-all duration-300"
                 >
                   {name.charAt(0).toUpperCase() + name.slice(1)}
                   <ArrowUpRight size={12} />

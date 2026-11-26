@@ -65,7 +65,7 @@ export function Navbar() {
       }`}
       style={{ opacity: 0 }}
     >
-      <div className="max-w-[1520px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 flex items-center justify-between">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-8 md:px-16 lg:px-20 xl:px-24 flex items-center justify-between">
         {/* Left: Logo & Name */}
         <a href="#home" className="flex items-center gap-2.5 group cursor-pointer">
           <span className="text-[#FF102A] font-black text-xl tracking-tighter">&lt;/&gt;</span>

@@ -190,6 +190,7 @@ export function Work() {
       showcaseItems.forEach((item) => {
         const number = item.querySelector(".project-num");
         const title = item.querySelector(".project-title");
+        const tagline = item.querySelector(".project-tagline");
         const category = item.querySelector(".project-category");
         const preview = item.querySelector(".project-preview-wrap");
         const features = item.querySelectorAll(".project-feature-pill");
@@ -206,26 +207,32 @@ export function Work() {
 
         tl.fromTo(
           number,
-          { opacity: 0, x: -20 },
-          { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }
+          { opacity: 0, x: -15 },
+          { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }
         )
           .fromTo(
-            title,
-            { y: 50, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-            "-=0.4"
+            category,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+            "-=0.3"
           )
           .fromTo(
-            category,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
-            "-=0.4"
+            title,
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+            "-=0.3"
+          )
+          .fromTo(
+            tagline,
+            { y: 15, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+            "-=0.3"
           )
           .fromTo(
             preview,
-            { opacity: 0, y: 60, scale: 0.97 },
-            { opacity: 1, y: 0, scale: 1, duration: 1, ease: "power3.out" },
-            "-=0.5"
+            { opacity: 0, y: 40, scale: 0.98 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" },
+            "-=0.4"
           )
           .fromTo(
             features,
@@ -261,7 +268,7 @@ export function Work() {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#FF102A]/[0.04] rounded-full blur-[200px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-48 w-[600px] h-[600px] bg-[#FF102A]/[0.03] rounded-full blur-[180px] pointer-events-none" />
 
-      <div className="max-w-[1520px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-8 md:px-16 lg:px-20 xl:px-24">
         
         {/* ================= SECTION HEADER ================= */}
         <div className="work-header-trigger mb-20 md:mb-28">
@@ -275,12 +282,12 @@ export function Work() {
 
           {/* Main Cinematic Heading: SELECTED (white) WORK. (neon red) */}
           <div className="overflow-hidden">
-            <h2 className="work-header-line-1 text-5xl sm:text-7xl md:text-8xl lg:text-[104px] font-black tracking-tight text-white uppercase leading-[0.9]">
+            <h2 className="work-header-line-1 text-4xl sm:text-6xl md:text-8xl lg:text-[104px] font-black tracking-tight text-white uppercase leading-[0.9]">
               SELECTED
             </h2>
           </div>
           <div className="overflow-hidden">
-            <h2 className="work-header-line-2 text-5xl sm:text-7xl md:text-8xl lg:text-[104px] font-black tracking-tight text-[#FF102A] uppercase leading-[0.9]">
+            <h2 className="work-header-line-2 text-4xl sm:text-6xl md:text-8xl lg:text-[104px] font-black tracking-tight text-[#FF102A] uppercase leading-[0.9]">
               WORK.
             </h2>
           </div>
@@ -349,12 +356,12 @@ export function Work() {
                     </div>
 
                     {/* Animated Project Title */}
-                    <h3 className="project-title text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-white tracking-tight leading-[1.05] uppercase mb-4 group-hover/project:text-white transition-colors">
+                    <h3 className="project-title text-2xl sm:text-3xl md:text-4xl lg:text-[52px] font-black text-white tracking-tight leading-tight uppercase mb-3 break-words group-hover/project:text-white transition-colors">
                       {project.name}
                     </h3>
 
                     {/* Exact Tagline */}
-                    <p className="text-base md:text-lg font-medium text-white/90 italic mb-4 leading-snug">
+                    <p className="project-tagline text-sm sm:text-base md:text-lg font-medium text-white/90 italic mb-4 leading-relaxed break-words">
                       &ldquo;{project.tagline}&rdquo;
                     </p>
 
@@ -411,7 +418,7 @@ export function Work() {
                     </div>
 
                     {/* View Project Action Link */}
-                    <div className="project-cta flex items-center gap-4">
+                    <div className="project-cta flex flex-wrap items-center gap-3 sm:gap-4">
                       <Link
                         href={`/work/${project.slug}`}
                         className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#FF102A] hover:bg-[#ff263e] text-white text-sm font-semibold rounded-lg shadow-[0_0_25px_rgba(255,16,42,0.4)] hover:shadow-[0_0_35px_rgba(255,16,42,0.65)] hover:-translate-y-0.5 transition-all duration-300 group/btn"

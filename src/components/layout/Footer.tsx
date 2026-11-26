@@ -78,18 +78,18 @@ export function Footer() {
       className="border-t border-border bg-bg"
       style={{ opacity: 0 }}
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Location */}
-        <div className="flex items-center gap-2 text-sm text-text-secondary">
-          <MapPin size={14} className="text-accent" />
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-text-secondary text-center sm:text-left">
+          <MapPin size={14} className="text-accent shrink-0" />
           <span>
             BASED IN{" "}
             <span className="text-accent font-medium">
               {siteConfig.location.toUpperCase()}
             </span>
           </span>
-          <span className="mx-2 text-text-secondary/50">•</span>
-          <span>OPEN TO OPPORTUNITIES</span>
+          <span className="hidden sm:inline-block mx-2 text-text-secondary/50">•</span>
+          <span className="w-full sm:w-auto mt-1 sm:mt-0">OPEN TO OPPORTUNITIES</span>
         </div>
 
         {/* Social Icons */}

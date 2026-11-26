@@ -221,7 +221,7 @@ export function Hero() {
       </div>
 
       {/* Main 3-Column Hero Content: 5-6% Viewport Horizontal Padding */}
-      <div className="relative z-10 w-full max-w-[1520px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 flex-1 flex items-center py-4 md:py-6 lg:py-2">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-8 md:px-16 lg:px-20 xl:px-24 flex-1 flex items-center py-4 md:py-6 lg:py-2">
         <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-6">
           
           {/* ================= LEFT COLUMN: 31% ================= */}
@@ -251,17 +251,17 @@ export function Hero() {
             {/* Name */}
             <div className="mb-4 lg:mb-5">
               <h1
-                className="hero-name-1 text-5xl sm:text-6xl lg:text-[68px] xl:text-[76px] font-black leading-[0.9] tracking-tight text-white uppercase"
+                className="hero-name-1 text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] font-black leading-[0.9] tracking-tight text-white uppercase"
                 style={{ clipPath: "inset(0 100% 0 0)" }}
               >
                 PRADEEP
               </h1>
               <h1
-                className="hero-name-2 text-5xl sm:text-6xl lg:text-[68px] xl:text-[76px] font-black leading-[0.9] tracking-tight text-white uppercase flex items-baseline"
+                className="hero-name-2 text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] font-black leading-[0.9] tracking-tight text-white uppercase flex items-baseline"
                 style={{ clipPath: "inset(0 100% 0 0)" }}
               >
                 KUMAR
-                <span className="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#FF102A] ml-1.5 mb-1" />
+                <span className="inline-block w-3 sm:w-4 h-3 sm:h-4 bg-[#FF102A] ml-1.5 mb-1" />
               </h1>
             </div>
 

@@ -95,13 +95,15 @@ export function About() {
       );
 
       // Timeline items
+      const isMobile = window.innerWidth < 768;
       const items = section.querySelectorAll(".timeline-item");
       items.forEach((item, i) => {
         gsap.fromTo(
           item,
-          { opacity: 0, x: i % 2 === 0 ? -40 : 40 },
+          { opacity: 0, y: isMobile ? 30 : 0, x: isMobile ? 0 : (i % 2 === 0 ? -40 : 40) },
           {
             opacity: 1,
+            y: 0,
             x: 0,
             duration: 0.8,
             ease: "power3.out",
@@ -139,7 +141,7 @@ export function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="section-padding relative"
+      className="section-padding relative overflow-hidden"
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Heading */}
