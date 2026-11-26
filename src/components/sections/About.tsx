@@ -10,22 +10,40 @@ if (typeof window !== "undefined") {
 
 const timeline = [
   {
-    period: "2024 — Present",
-    title: "AI Developer & Full-Stack Engineer",
+    period: "2022",
+    title: "Completed 10th Standard",
     description:
-      "Building intelligent systems with multi-agent workflows, LLM integrations, and modern web applications. Focused on creating tools that enhance developer productivity.",
+      "Completed secondary education with strong foundations in mathematics, science, and analytical reasoning.",
   },
   {
-    period: "2023 — 2024",
-    title: "Full-Stack Development Journey",
+    period: "2024",
+    title: "Completed 12th Standard",
     description:
-      "Deep dive into React, Next.js, and TypeScript. Started building production-level web applications and exploring the intersection of AI and software development.",
+      "Graduated higher secondary education, strengthening analytical and computational skills before entering computer science.",
   },
   {
-    period: "2022 — Present",
-    title: "BCA @ Galgotia University",
+    period: "2024",
+    title: "Started BCA at Galgotias University",
     description:
-      "Pursuing Bachelor of Computer Applications with focus on software engineering, data structures, and modern development practices.",
+      "Enrolled in the Bachelor of Computer Applications program (2024–2027 academic duration), focusing on core software engineering and computer science fundamentals.",
+  },
+  {
+    period: "2026",
+    title: "Started AI & Software Development Journey",
+    description:
+      "Embarked on building intelligent systems, autonomous AI multi-agent workflows, LLM integrations, and modern full-stack web applications.",
+  },
+  {
+    period: "2026",
+    title: "Internship Experience",
+    description:
+      "Hands-on software development internship experience developing production-grade web applications, developer tools, and scalable APIs.",
+  },
+  {
+    period: "2027 (Expected)",
+    title: "Expected BCA Graduation",
+    description:
+      "Anticipated completion of Bachelor of Computer Applications degree at Galgotias University (2024–2027 academic duration).",
   },
 ];
 
@@ -152,7 +170,7 @@ export function About() {
               className="about-text text-text-secondary text-base md:text-lg leading-relaxed"
               style={{ opacity: 0 }}
             >
-              Currently pursuing my BCA at Galgotia University, I spend my time
+              Currently pursuing my BCA at Galgotias University (2024–2027, Expected Graduation 2027), I spend my time
               creating intelligent systems that solve real problems. From
               AI-powered coding agents to generative design tools, I love
               exploring how technology can amplify human creativity and

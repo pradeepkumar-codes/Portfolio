@@ -8,7 +8,9 @@ export const siteConfig = {
   email: "pradeepk.forwork@gmail.com",
   education: {
     degree: "BCA",
-    institution: "GU",
+    institution: "Galgotias University",
+    duration: "2024–2027",
+    expectedGraduation: "2027",
     semester: "5th",
   },
   social: {
