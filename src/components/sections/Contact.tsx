@@ -4,7 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/data/site";
-import { Send, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import {
+  Send,
+  Mail,
+  MapPin,
+  ArrowUpRight,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -16,10 +24,15 @@ export function Contact() {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
+    phone: "",
+    subject: "",
     message: "",
+    _gotcha: "",
   });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [serverError, setServerError] = useState<string | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -69,7 +82,7 @@ export function Contact() {
           opacity: 1,
           y: 0,
           duration: 0.6,
-          stagger: 0.1,
+          stagger: 0.08,
           ease: "power3.out",
           scrollTrigger: {
             trigger: ".contact-form",
@@ -102,24 +115,82 @@ export function Contact() {
 
   const validate = () => {
     const errs: Record<string, string> = {};
-    if (!formState.name.trim()) errs.name = "Name is required";
+
+    if (!formState.name.trim()) {
+      errs.name = "Name is required";
+    } else if (formState.name.trim().length < 2) {
+      errs.name = "Name must be at least 2 characters";
+    }
+
     if (!formState.email.trim()) {
       errs.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim())) {
       errs.email = "Invalid email address";
     }
-    if (!formState.message.trim()) errs.message = "Message is required";
+
+    if (formState.phone.trim()) {
+      const phoneRegex = /^[+]?[\d\s\-().]{6,25}$/;
+      if (!phoneRegex.test(formState.phone.trim())) {
+        errs.phone = "Invalid phone number format";
+      }
+    }
+
+    if (!formState.subject.trim()) {
+      errs.subject = "Subject is required";
+    } else if (formState.subject.trim().length < 2) {
+      errs.subject = "Subject must be at least 2 characters";
+    }
+
+    if (!formState.message.trim()) {
+      errs.message = "Message is required";
+    } else if (formState.message.trim().length < 10) {
+      errs.message = "Message must be at least 10 characters";
+    }
+
     return errs;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setServerError(null);
+
     const errs = validate();
     setErrors(errs);
-    if (Object.keys(errs).length === 0) {
+    if (Object.keys(errs).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(
+          data.error || "Failed to send message. Please try again."
+        );
+      }
+
       setSubmitted(true);
-      // In production, wire to an API endpoint or email service
-      setFormState({ name: "", email: "", message: "" });
+      setFormState({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+        _gotcha: "",
+      });
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setServerError(err.message);
+      } else {
+        setServerError("An unexpected error occurred. Please try again.");
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -153,89 +224,200 @@ export function Contact() {
           <form
             ref={formRef}
             onSubmit={handleSubmit}
-            className="contact-form space-y-6"
+            className="contact-form space-y-5"
           >
-            <div className="contact-form-field" style={{ opacity: 0 }}>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-text-secondary mb-2"
-              >
-                Name
-              </label>
-              <input
-                id="name"
-                type="text"
-                value={formState.name}
-                onChange={(e) =>
-                  setFormState({ ...formState, name: e.target.value })
-                }
-                className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all"
-                placeholder="Your name"
-              />
-              {errors.name && (
-                <p className="text-accent text-xs mt-1">{errors.name}</p>
-              )}
+            {/* Honeypot field for bot protection */}
+            <input
+              type="text"
+              name="_gotcha"
+              value={formState._gotcha}
+              onChange={(e) =>
+                setFormState({ ...formState, _gotcha: e.target.value })
+              }
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+
+            {/* Row 1: Name & Email */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="contact-form-field" style={{ opacity: 0 }}>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
+                  Name <span className="text-accent">*</span>
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  disabled={submitting}
+                  value={formState.name}
+                  onChange={(e) =>
+                    setFormState({ ...formState, name: e.target.value })
+                  }
+                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  placeholder="Your name"
+                />
+                {errors.name && (
+                  <p className="text-accent text-xs mt-1.5">{errors.name}</p>
+                )}
+              </div>
+
+              <div className="contact-form-field" style={{ opacity: 0 }}>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
+                  Email <span className="text-accent">*</span>
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  disabled={submitting}
+                  value={formState.email}
+                  onChange={(e) =>
+                    setFormState({ ...formState, email: e.target.value })
+                  }
+                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  placeholder="your@email.com"
+                />
+                {errors.email && (
+                  <p className="text-accent text-xs mt-1.5">{errors.email}</p>
+                )}
+              </div>
             </div>
 
-            <div className="contact-form-field" style={{ opacity: 0 }}>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-text-secondary mb-2"
-              >
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={formState.email}
-                onChange={(e) =>
-                  setFormState({ ...formState, email: e.target.value })
-                }
-                className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all"
-                placeholder="your@email.com"
-              />
-              {errors.email && (
-                <p className="text-accent text-xs mt-1">{errors.email}</p>
-              )}
+            {/* Row 2: Phone & Subject */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="contact-form-field" style={{ opacity: 0 }}>
+                <label
+                  htmlFor="phone"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
+                  Contact Number{" "}
+                  <span className="text-xs text-text-secondary/60 lowercase font-normal">
+                    (optional)
+                  </span>
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  disabled={submitting}
+                  value={formState.phone}
+                  onChange={(e) =>
+                    setFormState({ ...formState, phone: e.target.value })
+                  }
+                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  placeholder="+91 98765 43210"
+                />
+                {errors.phone && (
+                  <p className="text-accent text-xs mt-1.5">{errors.phone}</p>
+                )}
+              </div>
+
+              <div className="contact-form-field" style={{ opacity: 0 }}>
+                <label
+                  htmlFor="subject"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
+                  Subject <span className="text-accent">*</span>
+                </label>
+                <input
+                  id="subject"
+                  type="text"
+                  disabled={submitting}
+                  value={formState.subject}
+                  onChange={(e) =>
+                    setFormState({ ...formState, subject: e.target.value })
+                  }
+                  className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all disabled:opacity-60"
+                  placeholder="Project Inquiry / Opportunity"
+                />
+                {errors.subject && (
+                  <p className="text-accent text-xs mt-1.5">{errors.subject}</p>
+                )}
+              </div>
             </div>
 
+            {/* Row 3: Message */}
             <div className="contact-form-field" style={{ opacity: 0 }}>
               <label
                 htmlFor="message"
                 className="block text-sm font-medium text-text-secondary mb-2"
               >
-                Message
+                Message <span className="text-accent">*</span>
               </label>
               <textarea
                 id="message"
                 rows={5}
+                disabled={submitting}
                 value={formState.message}
                 onChange={(e) =>
                   setFormState({ ...formState, message: e.target.value })
                 }
-                className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all resize-none"
-                placeholder="Tell me about your project..."
+                className="w-full px-4 py-3.5 bg-bg-card border border-border rounded-xl text-white placeholder:text-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all resize-none disabled:opacity-60"
+                placeholder="Tell me about your project, timeline, or requirements..."
               />
               {errors.message && (
-                <p className="text-accent text-xs mt-1">{errors.message}</p>
+                <p className="text-accent text-xs mt-1.5">{errors.message}</p>
               )}
             </div>
 
+            {/* Server Error Alert */}
+            {serverError && (
+              <div className="contact-form-field p-4 bg-[#FF102A]/10 border border-[#FF102A]/30 rounded-xl text-white text-sm flex items-start gap-3">
+                <AlertCircle size={18} className="text-[#FF102A] shrink-0 mt-0.5" />
+                <span className="flex-1">{serverError}</span>
+              </div>
+            )}
+
+            {/* Row 4: Submit / Success */}
             <div className="contact-form-field" style={{ opacity: 0 }}>
               {submitted ? (
-                <div className="px-6 py-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 text-sm text-center">
-                  Message sent successfully! I&apos;ll get back to you soon.
+                <div className="p-6 bg-green-500/10 border border-green-500/30 rounded-xl text-center space-y-3">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+                    <CheckCircle2 size={24} />
+                  </div>
+                  <div className="text-white font-semibold text-base">
+                    Message sent successfully!
+                  </div>
+                  <p className="text-text-secondary text-sm">
+                    Thank you for reaching out. Your message has been delivered to Pradeep, and I&apos;ll get back to you soon.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setServerError(null);
+                    }}
+                    className="mt-2 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-accent hover:underline cursor-pointer"
+                  >
+                    Send another message
+                  </button>
                 </div>
               ) : (
                 <button
                   type="submit"
-                  className="group w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-semibold rounded-xl hover:bg-accent/90 hover:shadow-[0_0_30px_var(--glow)] transition-all duration-300"
+                  disabled={submitting}
+                  className={`group w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white font-semibold rounded-xl hover:bg-accent/90 hover:shadow-[0_0_30px_var(--glow)] transition-all duration-300 cursor-pointer ${
+                    submitting ? "opacity-75 cursor-not-allowed" : ""
+                  }`}
                 >
-                  Send Message
-                  <Send
-                    size={16}
-                    className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                  />
+                  {submitting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      Sending Message...
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <Send
+                        size={16}
+                        className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      />
+                    </>
+                  )}
                 </button>
               )}
             </div>
