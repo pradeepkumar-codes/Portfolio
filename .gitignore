@@ -43,6 +43,7 @@ next-env.d.ts
 
 # local test & temporary assets
 .chrome-temp/
+Assignment_1_Submission/
 public/ref_*.png
 public/hero_person_*.png
 public/test_crop.png
