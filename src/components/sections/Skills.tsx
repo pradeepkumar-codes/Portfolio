@@ -153,6 +153,84 @@ export function Skills() {
             </div>
           ))}
         </div>
+
+        {/* Technical Proficiency Summary Table (HTML5 Table Compliance) */}
+        <div className="mt-16 md:mt-20">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-lg md:text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-accent" />
+              Technical Proficiency Matrix
+            </h3>
+            <span className="text-xs font-mono uppercase tracking-widest text-text-secondary/70">
+              HTML5 Semantic Table
+            </span>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-border bg-bg-card/70 backdrop-blur-sm shadow-xl">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-border bg-white/[0.03] text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                  <th scope="col" className="py-4 px-6 text-white">Domain / Category</th>
+                  <th scope="col" className="py-4 px-6 text-white">Core Technologies</th>
+                  <th scope="col" className="py-4 px-6 text-white">Proficiency</th>
+                  <th scope="col" className="py-4 px-6 text-white">Practical Focus</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/60 text-sm">
+                <tr className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-4 px-6 font-medium text-white">Frontend Development</td>
+                  <td className="py-4 px-6 text-text-secondary">Next.js 16, React 19, TypeScript, Tailwind CSS, GSAP</td>
+                  <td className="py-4 px-6">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent border border-accent/30">
+                      Advanced
+                    </span>
+                  </td>
+                  <td className="py-4 px-6 text-text-secondary">Responsive UI, Fluid Animations &amp; SSR Web Apps</td>
+                </tr>
+                <tr className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-4 px-6 font-medium text-white">AI Engineering</td>
+                  <td className="py-4 px-6 text-text-secondary">AI Agents, LLM Integrations, Multi-Agent, Groq, Ollama</td>
+                  <td className="py-4 px-6">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent border border-accent/30">
+                      Advanced
+                    </span>
+                  </td>
+                  <td className="py-4 px-6 text-text-secondary">Agentic Orchestration, RAG Pipelines &amp; Personality Systems</td>
+                </tr>
+                <tr className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-4 px-6 font-medium text-white">Backend &amp; APIs</td>
+                  <td className="py-4 px-6 text-text-secondary">Node.js, Next.js Serverless Routes, Resend, RESTful APIs</td>
+                  <td className="py-4 px-6">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-white/90 border border-white/20">
+                      Proficient
+                    </span>
+                  </td>
+                  <td className="py-4 px-6 text-text-secondary">Secure Endpoints, Rate Limiting &amp; Email Delivery</td>
+                </tr>
+                <tr className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-4 px-6 font-medium text-white">Database &amp; Cloud</td>
+                  <td className="py-4 px-6 text-text-secondary">Supabase, PostgreSQL, Vector Stores, Vercel Edge</td>
+                  <td className="py-4 px-6">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-white/90 border border-white/20">
+                      Proficient
+                    </span>
+                  </td>
+                  <td className="py-4 px-6 text-text-secondary">Relational Modeling, Embeddings &amp; Cloud Storage</td>
+                </tr>
+                <tr className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-4 px-6 font-medium text-white">Tooling &amp; Workflow</td>
+                  <td className="py-4 px-6 text-text-secondary">Git, GitHub, VS Code, Vercel CLI, Antigravity</td>
+                  <td className="py-4 px-6">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent border border-accent/30">
+                      Advanced
+                    </span>
+                  </td>
+                  <td className="py-4 px-6 text-text-secondary">Version Control, CI/CD, Deployment &amp; Agent Workflows</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -47,3 +47,6 @@ public/ref_*.png
 public/hero_person_*.png
 public/test_crop.png
 
+
+.vercel
+.env*

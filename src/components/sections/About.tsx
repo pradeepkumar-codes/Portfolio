@@ -166,6 +166,26 @@ export function About() {
               grow as a developer. When I&apos;m not coding, I&apos;m exploring
               the latest in AI research and open-source development.
             </p>
+
+            {/* Core Competencies List for Semantic HTML Compliance */}
+            <ul className="about-text mt-6 space-y-2.5" style={{ opacity: 0 }}>
+              <li className="flex items-center gap-3 text-sm text-text-secondary">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                <span>Autonomous AI Multi-Agent Systems &amp; LLM Workflows</span>
+              </li>
+              <li className="flex items-center gap-3 text-sm text-text-secondary">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                <span>Full-Stack Web Engineering with Next.js, React &amp; TypeScript</span>
+              </li>
+              <li className="flex items-center gap-3 text-sm text-text-secondary">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                <span>Modern Responsive Design, GSAP Micro-Interactions &amp; Tailwind CSS</span>
+              </li>
+              <li className="flex items-center gap-3 text-sm text-text-secondary">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                <span>Production Serverless APIs &amp; Cloud Database Architectures</span>
+              </li>
+            </ul>
           </div>
         </div>
 
