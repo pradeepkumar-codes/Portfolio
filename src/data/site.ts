@@ -5,7 +5,7 @@ export const siteConfig = {
     "I build intelligent systems, AI agents, and modern web experiences that solve real-world problems.",
   location: "Panipat, India",
   availability: "Available for Freelance",
-  email: "pradeek.forwork@gmail.com",
+  email: "pradeepk.forwork@gmail.com",
   education: {
     degree: "BCA",
     institution: "GU",

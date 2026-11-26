@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
 
     const resend = new Resend(apiKey);
     const toEmail =
-      process.env.CONTACT_NOTIFICATION_EMAIL || "pradeek.forwork@gmail.com";
+      process.env.CONTACT_NOTIFICATION_EMAIL || "pradeepk.forwork@gmail.com";
     const fromEmail =
       process.env.RESEND_FROM_EMAIL ||
       "Portfolio Contact <onboarding@resend.dev>";
